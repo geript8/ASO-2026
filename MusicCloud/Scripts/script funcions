@@ -1,0 +1,27 @@
+function New-Grup {
+    param(
+        [Parameter(Mandatory=$true)]
+        [string[]]$noms,
+
+        [Parameter(Mandatory=$true)]
+        [string]$ruta
+    )
+
+    try {
+        $null = Get-ADOrganizationalUnit -Identity $ruta -ErrorAction Stop
+    } 
+    catch {
+        return
+    }
+
+    foreach ($grup in $noms) {
+        try {
+            $null = Get-ADGroup -Identity $grup -ErrorAction Stop
+        } 
+        catch {
+            New-ADGroup -Name $grup -Path $ruta
+        }
+    }
+}
+
+New-Grup -noms @("Grup1", "Grup2") -ruta "OU=Grups,OU=MusicCloud,DC=musiccloud,DC=local"

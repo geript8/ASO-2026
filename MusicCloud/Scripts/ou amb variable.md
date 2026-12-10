@@ -1,4 +1,4 @@
-$nomOu = "Musiccloud"
+$nomOu = "Musiccloud" # comentari test git
 
 New-ADOrganizationalUnit -Name $nomOu -Path "DC=Musiccloud,DC=local"
 

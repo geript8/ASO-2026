@@ -15,7 +15,7 @@
 #situacions no normals:
 # - Ruta del fitxer no es valid
 # - Ruta OU no es valida
-# - L'OU ja existeix
+# - La OU ja existeix
 
 # que fara el programa en cada situacio error
 
@@ -23,4 +23,9 @@
 # - Ruta OU no es valida: saltar la fila i continuar amb les seguents
 # - L'OU ja existeix: saltar fila i continuar sense tornar a crear
 # - En tots els casos: no es mostra cap error pantalla (try/catch)
+
+$dades = import-csv "dades/ous.csv"
+foreach ($linia in $dades) {
+    Write-Information $linia
+}
 

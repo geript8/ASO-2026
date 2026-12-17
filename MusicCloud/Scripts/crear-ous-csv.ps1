@@ -26,6 +26,9 @@
 
 $dades = import-csv "dades/ous.csv"
 foreach ($linia in $dades) {
-    Write-Information $linia
+    New-ADOrganizationalUnit -Name $linia.NomOU  -Path $linia.Ruta
 }
 
+
+$OUS=Get-ADOrganizationalUnit -filter * |  where-object {$_.distinguishedname 
+-notLike "*Domain*"} #elimini totes les OUS de el resultat de aquesta comanda  
